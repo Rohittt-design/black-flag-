@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veer Bharat — Legends of the Sword</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c8922a;
+    --gold-light: #f0c060;
+    --gold-dark: #7a4e0d;
+    --crimson: #8b1a1a;
+    --deep-red: #5c0a0a;
+    --ivory: #f5e6c8;
+    --parchment: #e8d5a3;
+    --dark-bg: #0d0705;
+    --mid-bg: #1a0f08;
+    --text-light: #f0e0b8;
+    --saffron: #e8861a;
+    --shadow-gold: rgba(200,146,42,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-family: 'Cinzel', serif;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23c8922a' opacity='0.8'/%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  /* ── PARTICLE BACKGROUND ── */
+  #particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .spark {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: sparkFloat linear infinite;
+    opacity: 0;
+  }
+  @keyframes sparkFloat {
+    0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-10vh) translateX(var(--dx)); opacity: 0; }
+  }
+
+  /* ── TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='transparent'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff' opacity='0.015'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23ffffff' opacity='0.015'/%3E%3C/svg%3E");
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ── ORNAMENTAL DIVIDER ── */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.6rem;
+    letter-spacing: 0.5rem;
+    margin: 1rem 0;
+    opacity: 0.8;
+  }
+
+  /* ────────────────────────────
+     HERO SECTION
+  ──────────────────────────── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(139,26,26,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 100% at 50% 100%, rgba(200,146,42,0.1) 0%, transparent 60%),
+      linear-gradient(180deg, #0d0705 0%, #1a0f08 40%, #100808 100%);
+  }
+
+  /* Mandala-like decorative ring */
+  .hero-ring {
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    border: 1px solid rgba(200,146,42,0.15);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -54%);
+    animation: ringRotate 40s linear infinite;
+  }
+  .hero-ring::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px dashed rgba(200,146,42,0.1);
+    border-radius: 50%;
+    animation: ringRotate 25s linear infinite reverse;
+  }
+  .hero-ring::after {
+    content: '';
+    position: absolute;
+    inset: 45px;
+    border: 1px solid rgba(200,146,42,0.08);
+    border-radius: 50%;
+  }
+  @keyframes ringRotate { to { transform: translate(-50%, -54%) rotate(360deg); } }
+
+  .hero-title-wrap {
+    position: relative;
+    text-align: center;
+    z-index: 3;
+  }
+
+  .hero-tagline {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+    color: var(--gold);
+    letter-spacing: 0.4rem;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.8rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: transparent;
+    background: linear-gradient(180deg, #f5e6c8 0%, #e8c97a 40%, #c8922a 70%, #7a4e0d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(200,146,42,0.5));
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards, titleGlow 4s 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes titleGlow {
+    from { filter: drop-shadow(0 0 20px rgba(200,146,42,0.4)); }
+    to   { filter: drop-shadow(0 0 50px rgba(200,146,42,0.8)) drop-shadow(0 0 100px rgba(139,26,26,0.4)); }
+  }
+
+  .hero-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    color: var(--parchment);
+    margin-top: 1rem;
+    letter-spacing: 0.25rem;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .hero-line {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .hero-quote {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(0.8rem, 1.4vw, 1rem);
+    color: rgba(240,224,184,0.65);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+
+  .scroll-btn {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.7rem 2.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 1s 1.8s forwards;
+    transition: color 0.4s, box-shadow 0.4s;
+  }
+  .scroll-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  .scroll-btn:hover { color: var(--dark-bg); box-shadow: 0 0 30px var(--shadow-gold); }
+  .scroll-btn:hover::before { transform: translateX(0); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 1s 2.2s forwards;
+    z-index: 3;
+  }
+  .scroll-indicator span {
+    font-size: 0.65rem;
+    letter-spacing: 0.3rem;
+    color: rgba(200,146,42,0.6);
+  }
+  .scroll-dot {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ────────────────────────────
+     SECTION COMMON
+  ──────────────────────────── */
+  section { position: relative; z-index: 2; }
+
+  .section-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+  }
+  .section-label {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    letter-spacing: 0.5rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--ivory);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .section-title span { color: var(--gold); }
+
+  /* ────────────────────────────
+     WARRIORS GRID
+  ──────────────────────────── */
+  #warriors {
+    padding: 2rem 1rem 6rem;
+    background: linear-gradient(180deg, var(--dark-bg) 0%, #130a06 100%);
+  }
+
+  .warriors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* ── WARRIOR CARD ── */
+  .warrior-card {
+    position: relative;
+    background: linear-gradient(145deg, #1c0e08 0%, #140b06 100%);
+    border: 1px solid rgba(200,146,42,0.2);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s ease;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .warrior-card.visible {
+    animation: cardReveal 0.8s cubic-bezier(0.23,1,0.32,1) forwards;
+  }
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .warrior-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(200,146,42,0.2), 0 0 0 1px rgba(200,146,42,0.4);
+  }
+
+  /* Corner ornaments */
+  .warrior-card::before,
+  .warrior-card::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    z-index: 5;
+    transition: width 0.4s, height 0.4s;
+  }
+  .warrior-card::before {
+    top: 0; left: 0;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  .warrior-card::after {
+    bottom: 0; right: 0;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .warrior-card:hover::before,
+  .warrior-card:hover::after { width: 40px; height: 40px; }
+
+  /* Card top-right + bottom-left corners via pseudo inside */
+  .card-corner-tr, .card-corner-bl {
+    position: absolute;
+    z-index: 5;
+    width: 20px;
+    height: 20px;
+    transition: width 0.4s, height 0.4s;
+  }
+  .card-corner-tr {
+    top: 0; right: 0;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .card-corner-bl {
+    bottom: 0; left: 0;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  .warrior-card:hover .card-corner-tr,
+  .warrior-card:hover .card-corner-bl { width: 40px; height: 40px; }
+
+  /* Shimmer on hover */
+  .card-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(200,146,42,0.06) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .warrior-card:hover .card-shimmer { transform: translateX(100%); }
+
+  /* ── Card Portrait ── */
+  .card-portrait {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    background: #0a0504;
+  }
+
+  .portrait-svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.23,1,0.32,1);
+  }
+  .warrior-card:hover .portrait-svg { transform: scale(1.05); }
+
+  .portrait-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(20,11,6,0.95) 100%);
+  }
+
+  /* Animated aura behind portrait */
+  .card-aura {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .warrior-card:hover .card-aura { opacity: 1; }
+
+  /* ── Card Body ── */
+  .card-body {
+    padding: 1.5rem 1.8rem 1.8rem;
+    position: relative;
+    z-index: 3;
+  }
+
+  .card-era {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    letter-spacing: 0.3rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 700;
+    color: var(--ivory);
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-title-role {
+    font-size: 0.78rem;
+    letter-spacing: 0.15rem;
+    color: var(--saffron);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .card-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 1rem;
+    transition: width 0.5s ease;
+  }
+  .warrior-card:hover .card-divider { width: 100%; }
+
+  .card-desc {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(240,224,184,0.75);
+    margin-bottom: 1.2rem;
+  }
+
+  .card-stats {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.3rem;
+  }
+  .stat-chip {
+    background: rgba(200,146,42,0.08);
+    border: 1px solid rgba(200,146,42,0.25);
+    padding: 0.25rem 0.7rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15rem;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .warrior-card:hover .stat-chip {
+    background: rgba(200,146,42,0.15);
+    border-color: rgba(200,146,42,0.5);
+  }
+
+  .card-quote {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.82rem;
+    color: rgba(200,146,42,0.7);
+    border-left: 2px solid var(--gold-dark);
+    padding-left: 0.8rem;
+    line-height: 1.6;
+    margin-top: 0.8rem;
+  }
+
+  /* ────────────────────────────
+     TIMELINE / SAGA SECTION
+  ──────────────────────────── */
+  #saga {
+    padding: 4rem 2rem 6rem;
+    background: linear-gradient(180deg, #130a06 0%, #0d0705 100%);
+  }
+
+  .saga-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Vertical spine */
+  .saga-spine {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold-dark) 10%, var(--gold-dark) 90%, transparent);
+    transform: translateX(-50%);
+  }
+
+  .saga-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .saga-entry.right {
+    flex-direction: row-reverse;
+    transform: translateX(30px);
+  }
+  .saga-entry.visible { opacity: 1; transform: translateX(0); }
+
+  .saga-year {
+    flex: 0 0 120px;
+    text-align: right;
+    padding-top: 0.2rem;
+  }
+  .saga-entry.right .saga-year { text-align: left; }
+
+  .year-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .year-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2rem;
+    color: rgba(200,146,42,0.5);
+    text-transform: uppercase;
+  }
+
+  /* Center dot */
+  .saga-dot {
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--dark-bg);
+    box-shadow: 0 0 15px var(--shadow-gold);
+    margin-top: 0.3rem;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    animation: dotPulse 3s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%,100% { box-shadow: 0 0 10px var(--shadow-gold); }
+    50% { box-shadow: 0 0 25px rgba(200,146,42,0.7), 0 0 50px rgba(200,146,42,0.3); }
+  }
+
+  .saga-content {
+    flex: 1;
+    padding: 1.2rem 1.5rem;
+    background: rgba(200,146,42,0.04);
+    border: 1px solid rgba(200,146,42,0.15);
+    position: relative;
+  }
+  .saga-content::before {
+    content: '';
+    position: absolute;
+    left: -8px; top: 12px;
+    width: 0; height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-right: 8px solid rgba(200,146,42,0.15);
+  }
+  .saga-entry.right .saga-content::before {
+    left: auto; right: -8px;
+    border-right: none;
+    border-left: 8px solid rgba(200,146,42,0.15);
+  }
+
+  .saga-warrior-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25rem;
+    color: var(--saffron);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .saga-event-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ivory);
+    margin-bottom: 0.5rem;
+  }
+  .saga-event-desc {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(240,224,184,0.65);
+  }
+
+  /* ────────────────────────────
+     BATTLE MAP / LEGACY SECTION
+  ──────────────────────────── */
+  #legacy {
+    padding: 4rem 2rem 6rem;
+    background: radial-gradient(ellipse 100% 80% at 50% 50%, rgba(139,26,26,0.12) 0%, transparent 70%),
+                linear-gradient(180deg, #0d0705 0%, #130a06 100%);
+  }
+
+  .legacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .legacy-item {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border: 1px solid rgba(200,146,42,0.12);
+    position: relative;
+    transition: border-color 0.4s, transform 0.4s;
+    opacity: 0;
+    animation: none;
+  }
+  .legacy-item.visible {
+    animation: cardReveal 0.7s ease forwards;
+  }
+  .legacy-item:hover {
+    border-color: rgba(200,146,42,0.4);
+    transform: translateY(-5px);
+  }
+
+  .legacy-icon {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: sepia(1) saturate(2) hue-rotate(5deg);
+    animation: iconFloat 3s ease-in-out infinite;
+  }
+  @keyframes iconFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .legacy-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .legacy-desc {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(240,224,184,0.6);
+  }
+
+  /* ────────────────────────────
+     FOOTER
+  ──────────────────────────── */
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(200,146,42,0.15);
+    background: var(--dark-bg);
+  }
+  footer .footer-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  footer .footer-sub {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: rgba(240,224,184,0.45);
+    letter-spacing: 0.2rem;
+  }
+  footer .footer-line {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    margin: 1.2rem auto;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(13,7,5,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(200,146,42,0.1);
+  }
+  .nav-brand {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.15rem;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.25rem;
+    text-transform: uppercase;
+    color: rgba(240,224,184,0.6);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ── MODAL OVERLAY ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal-box {
+    background: linear-gradient(145deg, #1c0e08, #130a06);
+    border: 1px solid rgba(200,146,42,0.35);
+    max-width: 680px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 3rem;
+    position: relative;
+    transform: scale(0.92);
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-dark) transparent;
+  }
+  .modal-overlay.open .modal-box { transform: scale(1); }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    background: none; border: none;
+    color: var(--gold);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .modal-close:hover { transform: rotate(90deg); }
+
+  .modal-warrior-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2rem;
+    color: transparent;
+    background: linear-gradient(180deg, #f5e6c8, #c8922a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    margin-bottom: 0.3rem;
+  }
+  .modal-era { color: var(--saffron); font-size: 0.8rem; letter-spacing: 0.3rem; margin-bottom: 1.5rem; }
+  .modal-section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 1.5rem 0 0.6rem;
+    border-bottom: 1px solid rgba(200,146,42,0.2);
+    padding-bottom: 0.4rem;
+  }
+  .modal-text {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.93rem;
+    line-height: 1.85;
+    color: rgba(240,224,184,0.8);
+  }
+  .modal-battles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .modal-battle-tag {
+    background: rgba(200,146,42,0.1);
+    border: 1px solid rgba(200,146,42,0.3);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.15rem;
+    color: var(--gold-light);
+  }
+  .modal-quote-final {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    background: rgba(200,146,42,0.05);
+    border-left: 3px solid var(--gold);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--parchment);
+    line-height: 1.7;
+  }
+  .modal-portrait-banner {
+    width: 100%;
+    height: 160px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(200,146,42,0.2);
+  }
+
+  /* scrollbar */
+  .modal-box::-webkit-scrollbar { width: 4px; }
+  .modal-box::-webkit-scrollbar-track { background: transparent; }
+  .modal-box::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .saga-spine { left: 16px; }
+    .saga-entry, .saga-entry.right { flex-direction: column; gap: 0.5rem; }
+    .saga-year { text-align: left; flex: none; }
+    .saga-content::before, .saga-entry.right .saga-content::before { display: none; }
+    .modal-box { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">⚔ Veer Bharat</a>
+  <ul class="nav-links">
+    <li><a href="#warriors">Warriors</a></li>
+    <li><a href="#saga">Saga</a></li>
+    <li><a href="#legacy">Legacy</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ring"></div>
+
+  <!-- Large background SVG sword crossed with lotus -->
+  <svg style="position:absolute;width:500px;height:500px;opacity:0.04;top:50%;left:50%;transform:translate(-50%,-52%);z-index:1;" viewBox="0 0 200 200">
+    <line x1="100" y1="10" x2="100" y2="190" stroke="#c8922a" stroke-width="2"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="#c8922a" stroke-width="2"/>
+    <polygon points="100,5 107,95 100,100 93,95" fill="#c8922a"/>
+    <circle cx="100" cy="100" r="8" fill="#c8922a"/>
+    <ellipse cx="100" cy="130" rx="25" ry="12" fill="none" stroke="#c8922a" stroke-width="1.5"/>
+    <path d="M85 130 Q100 150 115 130" fill="none" stroke="#c8922a" stroke-width="1.5"/>
+    <path d="M90 125 Q75 115 80 105 Q90 112 90 125" fill="none" stroke="#c8922a" stroke-width="1.5"/>
+    <path d="M110 125 Q125 115 120 105 Q110 112 110 125" fill="none" stroke="#c8922a" stroke-width="1.5"/>
+  </svg>
+
+  <div class="hero-title-wrap">
+    <span class="hero-tagline">॥ Jai Bhavani · Jai Rajputana · Jai Hind ॥</span>
+    <h1 class="hero-title">VEER BHARAT</h1>
+    <div class="hero-line"></div>
+    <p class="hero-subtitle">Legends of the Sword &amp; Sceptre</p>
+    <p class="hero-quote">
+      "From the dust of battlefields rose the titans of Bharatvarsha — warriors whose
+      steel rang with dharma, whose hearts burned with the fire of the eternal."
+    </p>
+    <a href="#warriors" class="scroll-btn">Enter the Chronicles</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ── WARRIORS ── -->
+<section id="warriors">
+  <div class="section-header">
+    <span class="section-label">The Immortal Five</span>
+    <h2 class="section-title">Warriors of <span>Eternal</span> Glory</h2>
+    <div class="ornament">⸻ ✦ ⸻</div>
+  </div>
+
+  <div class="warriors-grid" id="warriorsGrid"></div>
+</section>
+
+<!-- ── SAGA / TIMELINE ── -->
+<section id="saga">
+  <div class="section-header">
+    <span class="section-label">Chronicles of War</span>
+    <h2 class="section-title">The <span>Grand</span> Saga</h2>
+    <div class="ornament">⸻ ✦ ⸻</div>
+  </div>
+
+  <div class="saga-inner">
+    <div class="saga-spine"></div>
+    <div id="sagaEntries"></div>
+  </div>
+</section>
+
+<!-- ── LEGACY ── -->
+<section id="legacy">
+  <div class="section-header">
+    <span class="section-label">Their Eternal Gift</span>
+    <h2 class="section-title">The <span>Living</span> Legacy</h2>
+    <div class="ornament">⸻ ✦ ⸻</div>
+  </div>
+  <div class="legacy-grid" id="legacyGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">⚔ Veer Bharat ⚔</div>
+  <div class="footer-line"></div>
+  <p class="footer-sub">Crafted in honour of the immortal warriors of Bharatvarsha</p>
+  <p style="margin-top:1rem;font-size:0.7rem;letter-spacing:0.2rem;color:rgba(200,146,42,0.3);">JAY BHAVANI · JAY BHARAT</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════ */
+const warriors = [
+  {
+    id: 'shivaji',
+    name: 'Chhatrapati Shivaji Maharaj',
+    shortName: 'Shivaji Maharaj',
+    era: '1630 – 1680 CE',
+    role: 'Founder · Maratha Empire · Chhatrapati',
+    color: '#ff7a1a',
+    aura: 'rgba(255,122,26,0.15)',
+    desc: 'The Mountain Hawk of the Deccan who carved an empire from rock and resolve. He outwitted Mughal giants with guerrilla genius and moral statesmanship that transformed the course of Indian history.',
+    stats: ['Guerrilla Warfare', 'Naval Power', 'Just Governance', 'Religious Unity'],
+    quote: '"Even if there were a mountain of difficulties, I would stand and fight."',
+    battles: ['Battle of Pratapgad', 'Sack of Surat', 'Battle of Purandar', 'Sinhagad Recapture', 'Battle of Nesari'],
+    fullStory: `Born in the fortress of Shivneri in 1630, Shivaji Bhonsle was groomed on the tales of Ramayana and Mahabharata by his devout mother Jijabai. From age 16, he began capturing hill forts in the Sahyadri range with a small band of Mavals, laying the foundations of Swarajya — self-rule.\n\nHis audacious assassination of the Adilshahi general Afzal Khan at Pratapgad in 1659 shocked the Deccan Sultanates. His midnight raid on Shaista Khan's camp in Pune, where he escaped through a window with a handful of men, became the stuff of legend.\n\nAfter his daring escape from Agra disguised in a fruit basket, he continued building a maritime navy — becoming one of the first Indian rulers to systematically develop sea power. In 1674, he was crowned Chhatrapati at Raigad fort, becoming the sovereign of the Maratha Empire.\n\nHis administration was ahead of its time — secular governance, protection of women and shrines of all faiths, a written code of conduct for soldiers, and a reformed revenue system that favoured the common farmer.`,
+    svgColor: '#e8721a',
+    emblem: '🦅'
+  },
+  {
+    id: 'sambhaji',
+    name: 'Chhatrapati Sambhaji Maharaj',
+    shortName: 'Sambhaji Maharaj',
+    era: '1657 – 1689 CE',
+    role: 'Chhatrapati · Second Maratha Emperor',
+    color: '#cc2200',
+    aura: 'rgba(204,34,0,0.18)',
+    desc: 'A poet-warrior of unbreakable spine. When captured by the most powerful emperor of his age and offered life in exchange for betrayal, Sambhaji Maharaj chose a martyr\'s death over a traitor\'s existence.',
+    stats: ['Battle-Hardened', 'Scholar & Poet', 'Unbroken Will', 'Naval Commander'],
+    quote: '"I will not abandon my dharma even if my head is severed."',
+    battles: ['Battle of Burhanpur', 'Siege of Janjira', 'Battle of Sangamner', 'Defence of the Deccan', 'Sangameshwar Capture'],
+    fullStory: `Sambhaji was born in 1657 as the son of Shivaji Maharaj and became Chhatrapati in 1680 after a turbulent succession struggle. Despite being overshadowed by comparisons to his legendary father, Sambhaji proved himself a ferocious warrior and a brilliant statesman.\n\nHe authored the Sanskrit text Budhbhushanam and wrote Nakhshikh, a work of great literary merit — a rare soldier-scholar. He fought on multiple fronts simultaneously against the Mughals, the Portuguese, and the Siddis of Janjira.\n\nIn 1689, he was captured through treachery at Sangameshwar. Aurangzeb, at the height of his imperial power, personally tried to break Sambhaji — offering him his life, his kingdom, and riches in exchange for conversion and the surrender of Maratha forts. Sambhaji refused every offer, reportedly even insulting Aurangzeb in captivity.\n\nHe was brutally tortured for forty days and finally executed on 11th March 1689. His martyrdom galvanized the Marathas — rather than breaking their spirit, it ignited an unstoppable guerrilla resistance that would ultimately destroy the Mughal Empire's finances and power in the Deccan.`,
+    svgColor: '#cc3300',
+    emblem: '⚔️'
+  },
+  {
+    id: 'maharana',
+    name: 'Maharana Pratap',
+    shortName: 'Maharana Pratap',
+    era: '1540 – 1597 CE',
+    role: 'Maharana · Mewar · Rajputana',
+    color: '#d4a017',
+    aura: 'rgba(212,160,23,0.15)',
+    desc: 'The Lion of Mewar who refused to bow the knee to the mightiest Mughal Emperor. He lived in jungles, ate grass rotis, and fought for 25 years — not for a throne, but for the honour of Rajputana and its free sky.',
+    stats: ['Indomitable Spirit', 'Jungle Warfare', 'Cavalry Mastery', 'Mewar Symbol'],
+    quote: '"A Rajput bows only to the sun and the sword, never to a tyrant."',
+    battles: ['Battle of Haldighati', 'Battle of Dewair', 'Recapture of Chittorgarh', 'Kumbhalgarh Campaign', 'Gogunda Campaign'],
+    fullStory: `Maharana Pratap Singh of Mewar was born in 1540 to Maharana Udai Singh II, founder of Udaipur. After ascending the throne in 1572, he became the face of Rajput resistance against the Mughal Emperor Akbar, who had already subdued almost all other Rajput clans.\n\nThe Battle of Haldighati in 1576 is the most famous encounter — though his forces were numerically inferior, the battle was fierce and indecisive. Pratap's horse Chetak became legendary for carrying his wounded master to safety before collapsing.\n\nWhat followed was two decades of extraordinary resilience. Forced into the Aravalli jungles, Pratap and his family lived in extreme hardship — surviving on forest produce, sleeping on stone, wearing bark and leaf clothing. His wife and children shared every deprivation without complaint.\n\nHis trusted companion Bhamashah mortgaged his entire fortune to fund Pratap's army. This selfless act allowed Pratap to rebuild and ultimately recapture most of Mewar except Chittorgarh. He died in 1597 never having submitted to Akbar — a feat that Akbar himself reportedly regretted never achieving.`,
+    svgColor: '#d4a017',
+    emblem: '🦁'
+  },
+  {
+    id: 'prithviraj',
+    name: 'Prithviraj Chauhan',
+    shortName: 'Prithviraj Chauhan',
+    era: '1166 – 1192 CE',
+    role: 'Emperor · Chahamana Dynasty · Delhi',
+    color: '#7a3fff',
+    aura: 'rgba(122,63,255,0.15)',
+    desc: 'The last Hindu Emperor of Delhi — an archer of supernatural precision, a chivalrous knight who spared his enemy Muhammad of Ghor 16 times, only to be betrayed on the 17th. His legend burns brightest in tragedy.',
+    stats: ['Shabd-Bhedi Archery', 'Chivalric Code', 'Cavalry Commander', 'Poet & Patron'],
+    quote: '"I will not strike an unarmed man, nor a man of God — for that is not victory, that is murder."',
+    battles: ['First Battle of Tarain', 'Second Battle of Tarain', 'Battle of Mahoba', 'Battle of Kasahrada', 'Chandawar'],
+    fullStory: `Prithviraj III, known as Prithviraj Chauhan, was born around 1166 CE and ascended to the throne of Ajmer and Delhi at the young age of 13. A child of extraordinary gifts — warrior, archer, administrator, and patron of arts — he united much of northern India under his banner.\n\nThe epic poem Prithviraj Raso by his court poet Chand Bardai immortalized him, including the legendary romance with Samyukta, daughter of his rival Jaichand of Kannauj.\n\nHis greatest moment came at the First Battle of Tarain in 1191, where he decisively defeated Muhammad of Ghor and captured him alive. Acting on Rajput codes of chivalry, he released Muhammad — a decision he would make 16 more times as Ghor repeatedly attacked and was repulsed.\n\nIn 1192, at the Second Battle of Tarain, Muhammad returned with a larger force and surprise tactics. Prithviraj was defeated and captured. According to the legend preserved in Prithviraj Raso, he was taken to Ghazni where, even blinded, he performed an act of "shabd-bhedi" archery — targeting by sound alone — killing Muhammad of Ghor at a public display before being executed. The legend's historical accuracy is debated, but its moral truth — the blind king who would not be broken — defines his immortality.`,
+    svgColor: '#7a3fff',
+    emblem: '🏹'
+  },
+  {
+    id: 'ranjit',
+    name: 'Maharaja Ranjit Singh',
+    shortName: 'Maharaja Ranjit Singh',
+    era: '1780 – 1839 CE',
+    role: 'Maharaja · Sikh Empire · Sher-e-Punjab',
+    color: '#2aafd4',
+    aura: 'rgba(42,175,212,0.15)',
+    desc: 'The Lion of Punjab who built the last great independent empire of India before the British. He conquered Lahore at 19, and forged a multicultural empire that ruled with remarkable religious plurality and military innovation.',
+    stats: ['Unified Punjab', 'Modern Artillery', 'Religious Harmony', 'Diplomatic Master'],
+    quote: '"Do not consider the crown before the people. The crown rests on the people\'s faith."',
+    battles: ['Battle of Gujrat', 'Conquest of Multan', 'Conquest of Kashmir', 'Battle of Attock', 'Peshawar Conquest'],
+    fullStory: `Ranjit Singh was born in 1780 into the Shukerchakia Misl and lost his father at age 12. Smallpox took his left eye in childhood. By age 17 he was already a formidable commander, and at 19 he captured Lahore — the crown jewel of Punjab.\n\nOver the next three decades he forged the Sikh Empire, the largest sovereign state in the Indian subcontinent outside British control. His military innovations were remarkable: he hired European generals including Jean-Baptiste Ventura and Claude August Court to train the Fauj-i-Khas — a disciplined regular army with modern artillery that posed a genuine check on British expansion.\n\nHis administration was extraordinary for its time — he governed Sikhs, Hindus, Muslims, and Europeans with equal respect. The Koh-i-Noor diamond sat in his treasury but he was known to weigh himself against gold and distribute it to the poor during major festivals.\n\nHe maintained a careful diplomatic balance with the British East India Company, the Afghans, and the hill states, never suffering a major military defeat in over 40 years of rule. Upon his death in 1839, the empire began to fracture — and within a decade, the British had absorbed it. His era of unified Punjab is mourned as a lost golden age.`,
+    svgColor: '#2aafd4',
+    emblem: '🦁'
+  }
+];
+
+const sagaEvents = [
+  { year: '1192', era: 'CE', warrior: 'Prithviraj Chauhan', event: 'Last Stand at Tarain', desc: 'The second battle that ended Hindu sovereignty in Delhi — a civilization\'s hinge point. Prithviraj\'s defeat opened the subcontinent to centuries of new power dynamics.', align: 'left' },
+  { year: '1576', era: 'CE', warrior: 'Maharana Pratap', event: 'The Battle of Haldighati', desc: 'In the narrow mountain pass of Haldighati, Pratap\'s smaller army met Akbar\'s forces. Though forced to retreat, the Maharana was never captured — his resistance became eternal.', align: 'right' },
+  { year: '1659', era: 'CE', warrior: 'Shivaji Maharaj', event: 'Slaying of Afzal Khan', desc: 'In a meeting tent at the base of Pratapgad, the cunning general Afzal Khan attempted treachery. Shivaji, armored beneath his robes, struck first — the era of Swarajya had truly begun.', align: 'left' },
+  { year: '1666', era: 'CE', warrior: 'Shivaji Maharaj', event: 'The Escape from Agra', desc: 'Held under effective arrest by Aurangzeb at Agra, Shivaji staged one of history\'s most daring escapes — hidden in a fruit basket, he vanished from under the Mughal Emperor\'s nose.', align: 'right' },
+  { year: '1689', era: 'CE', warrior: 'Sambhaji Maharaj', event: 'Martyrdom at Tulapur', desc: 'Captured and offered life for surrender, Sambhaji chose 40 days of torture over a traitor\'s existence. His martyrdom made him more powerful in death than he could ever have been in life.', align: 'left' },
+  { year: '1799', era: 'CE', warrior: 'Maharaja Ranjit Singh', event: 'Conquest of Lahore', desc: 'At just 19 years of age, Ranjit Singh entered the walled city of Lahore and declared himself its sovereign — the first decisive step in building the last great empire of undivided India.', align: 'right' },
+];
+
+const legacyItems = [
+  { icon: '⚔️', title: 'Martial Code', desc: 'A warrior\'s dharma — to protect the innocent, to face the enemy with honour, and to prefer death over dishonour.' },
+  { icon: '🏯', title: 'Fort Architecture', desc: 'From Raigad to Mehrangarh, these warriors built some of the most remarkable hill-fortress architecture on earth.' },
+  { icon: '📜', title: 'Just Governance', desc: 'Shivaji\'s Rajya Vyavahar Kosh and Ranjit Singh\'s secular courts set standards of administration that rivaled any in the world.' },
+  { icon: '🌊', title: 'Naval Power', desc: 'Shivaji built India\'s first organized navy. His vision of maritime sovereignty was three centuries ahead of his contemporaries.' },
+  { icon: '🎨', title: 'Arts & Culture', desc: 'Sambhaji wrote Sanskrit treatises, Prithviraj patronized Chand Bardai — the sword and the pen moved together in these courts.' },
+  { icon: '🔥', title: 'Undying Spirit', desc: 'When outnumbered, outgunned, or captured, not one of these warriors bent the knee. Their refusal is the light that still guides.' },
+];
+
+/* ═══════════════════════════════════════════════
+   SVG WARRIOR PORTRAITS
+═══════════════════════════════════════════════ */
+function getWarriorSVG(w) {
+  const c = w.svgColor;
+  const portraits = {
+    shivaji: `
+      <svg class="portrait-svg" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg_shivaji" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="${c}" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#0a0504" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="glow_shivaji" cx="50%" cy="40%" r="50%">
+            <stop offset="0%" stop-color="${c}" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="${c}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="280" fill="#0a0504"/>
+        <ellipse cx="160" cy="140" rx="120" ry="110" fill="url(#bg_shivaji)"/>
+        <ellipse cx="160" cy="80" rx="70" ry="70" fill="url(#glow_shivaji)" opacity="0.5"/>
+        <!-- Body/Armour -->
+        <ellipse cx="160" cy="220" rx="70" ry="50" fill="#2a1205"/>
+        <rect x="100" y="165" width="120" height="80" rx="8" fill="#3a1a08"/>
+        <!-- Armour details -->
+        <path d="M100 175 Q160 160 220 175" fill="none" stroke="${c}" stroke-width="1.5" opacity="0.7"/>
+        <circle cx="160" cy="182" r="8" fill="${c}" opacity="0.5"/>
+        <path d="M152 182 L168 182 M160 174 L160 190" stroke="${c}" stroke-width="1"/>
+        <!-- Neck -->
+        <rect x="143" y="130" width="34" height="40" rx="4" fill="#c8885a"/>
+        <!-- Head -->
+        <ellipse cx="160" cy="110" rx="42" ry="48" fill="#c8885a"/>
+        <!-- Hair / Shendhi -->
+        <path d="M160 62 Q175 40 185 25 Q178 35 175 50" fill="#1a0a02" stroke="#3a1505" stroke-width="1"/>
+        <!-- Turban / Pagdi -->
+        <path d="M118 95 Q130 60 160 58 Q190 60 202 95" fill="#8b1a1a" stroke="${c}" stroke-width="1.5"/>
+        <path d="M118 95 Q160 80 202 95 Q190 105 160 108 Q130 105 118 95Z" fill="#6a1010"/>
+        <!-- Turban jewel -->
+        <circle cx="160" cy="72" r="6" fill="${c}" opacity="0.9"/>
+        <circle cx="160" cy="72" r="3" fill="#fff8e0"/>
+        <!-- Eyes -->
+        <ellipse cx="147" cy="110" rx="7" ry="5" fill="#1a0a02"/>
+        <ellipse cx="173" cy="110" rx="7" ry="5" fill="#1a0a02"/>
+        <circle cx="148" cy="109" r="2" fill="#fff" opacity="0.8"/>
+        <circle cx="174" cy="109" r="2" fill="#fff" opacity="0.8"/>
+        <!-- Nose -->
+        <path d="M158 118 Q160 124 162 118" fill="none" stroke="#a06040" stroke-width="1.5"/>
+        <!-- Moustache -->
+        <path d="M148 125 Q160 120 172 125 Q166 130 160 128 Q154 130 148 125Z" fill="#1a0a02"/>
+        <!-- Sword raised -->
+        <rect x="210" y="60" width="6" height="100" rx="3" fill="#888" transform="rotate(-25 213 110)"/>
+        <polygon points="213,60 218,60 215,40" fill="${c}" transform="rotate(-25 213 110)"/>
+        <rect x="203" y="148" width="20" height="8" rx="2" fill="${c}" transform="rotate(-25 213 110)"/>
+        <!-- Left hand -->
+        <ellipse cx="105" cy="185" rx="12" ry="8" fill="#c8885a" transform="rotate(20 105 185)"/>
+        <!-- Decorative Saffron banner in back -->
+        <path d="M50 30 L50 120 L90 100 L50 80" fill="${c}" opacity="0.25"/>
+        <!-- Rays of light behind -->
+        <line x1="160" y1="20" x2="80" y2="-10" stroke="${c}" stroke-width="1" opacity="0.15"/>
+        <line x1="160" y1="20" x2="240" y2="-10" stroke="${c}" stroke-width="1" opacity="0.15"/>
+        <line x1="160" y1="20" x2="60" y2="50" stroke="${c}" stroke-width="1" opacity="0.1"/>
+        <line x1="160" y1="20" x2="260" y2="50" stroke="${c}" stroke-width="1" opacity="0.1"/>
+        <!-- Bottom decoration -->
+        <path d="M0 260 Q160 230 320 260 L320 280 L0 280Z" fill="#0d0705"/>
+      </svg>`,
+
+    sambhaji: `
+      <svg class="portrait-svg" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg_sambhaji" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="${c}" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#0a0504" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="280" fill="#080403"/>
+        <ellipse cx="160" cy="140" rx="130" ry="120" fill="url(#bg_sambhaji)"/>
+        <!-- Dramatic flames -->
+        <path d="M50 280 Q60 230 50 200 Q70 220 65 250 Q80 210 75 180 Q95 210 85 240 Q100 200 95 170" fill="${c}" opacity="0.2"/>
+        <path d="M230 280 Q240 230 230 200 Q250 220 245 250 Q260 210 255 180 Q275 210 265 240 Q280 200 275 170" fill="${c}" opacity="0.2"/>
+        <!-- Body/Armour - battle-worn -->
+        <rect x="95" y="165" width="130" height="85" rx="8" fill="#2a0e06"/>
+        <path d="M95 175 Q160 158 225 175" fill="none" stroke="${c}" stroke-width="2" opacity="0.8"/>
+        <!-- Battle scar on armour -->
+        <path d="M140 195 L160 220 L155 195" fill="none" stroke="#555" stroke-width="1" opacity="0.5"/>
+        <!-- Chain mail texture -->
+        <path d="M100 180 Q110 185 120 180 Q130 185 140 180 Q150 185 160 180 Q170 185 180 180 Q190 185 200 180 Q210 185 220 180" fill="none" stroke="${c}" stroke-width="0.5" opacity="0.3"/>
+        <path d="M100 195 Q110 200 120 195 Q130 200 140 195 Q150 200 160 195 Q170 200 180 195 Q190 200 200 195 Q210 200 220 195" fill="none" stroke="${c}" stroke-width="0.5" opacity="0.3"/>
+        <!-- Neck -->
+        <rect x="142" y="128" width="36" height="42" rx="4" fill="#b87040"/>
+        <!-- Head - strong jaw, determined -->
+        <ellipse cx="160" cy="106" rx="44" ry="50" fill="#b87040"/>
+        <!-- Royal turban - deep crimson -->
+        <path d="M116 90 Q130 55 160 53 Q190 55 204 90" fill="#7a0a0a" stroke="${c}" stroke-width="2"/>
+        <path d="M116 90 Q160 75 204 90 Q194 102 160 106 Q126 102 116 90Z" fill="#5c0a0a"/>
+        <!-- Turban fan/jewel -->
+        <path d="M145 58 Q160 45 175 58" fill="none" stroke="${c}" stroke-width="2" opacity="0.9"/>
+        <circle cx="160" cy="65" r="7" fill="${c}" opacity="0.9"/>
+        <circle cx="160" cy="65" r="3.5" fill="#fff0c0"/>
+        <!-- Intense eyes -->
+        <ellipse cx="146" cy="107" rx="8" ry="6" fill="#0a0504"/>
+        <ellipse cx="174" cy="107" rx="8" ry="6" fill="#0a0504"/>
+        <circle cx="147" cy="106" r="2.5" fill="#fff" opacity="0.9"/>
+        <circle cx="175" cy="106" r="2.5" fill="#fff" opacity="0.9"/>
+        <!-- Eyebrows - furrowed -->
+        <path d="M138 99 Q146 95 154 98" fill="none" stroke="#3a1505" stroke-width="2"/>
+        <path d="M166 98 Q174 95 182 99" fill="none" stroke="#3a1505" stroke-width="2"/>
+        <!-- Nose, moustache -->
+        <path d="M157 116 Q160 122 163 116" fill="none" stroke="#8a5030" stroke-width="1.5"/>
+        <path d="M147 123 Q160 117 173 123 Q167 129 160 127 Q153 129 147 123Z" fill="#1a0a02"/>
+        <!-- Two swords crossed -->
+        <rect x="215" y="50" width="5" height="120" rx="2" fill="#999" transform="rotate(-30 217 110)"/>
+        <polygon points="217,50 222,50 219,30" fill="${c}" transform="rotate(-30 217 110)"/>
+        <rect x="95" y="50" width="5" height="120" rx="2" fill="#999" transform="rotate(30 97 110)"/>
+        <polygon points="97,50 102,50 99,30" fill="${c}" transform="rotate(30 97 110)"/>
+        <!-- Blood red aura glow -->
+        <ellipse cx="160" cy="106" rx="55" ry="60" fill="none" stroke="${c}" stroke-width="1" opacity="0.2"/>
+        <path d="M0 270 Q160 240 320 270 L320 280 L0 280Z" fill="#0d0705"/>
+      </svg>`,
+
+    maharana: `
+      <svg class="portrait-svg" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg_maharana" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="${c}" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#080605" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="280" fill="#080605"/>
+        <ellipse cx="160" cy="140" rx="125" ry="115" fill="url(#bg_maharana)"/>
+        <!-- Aravalli mountains in background -->
+        <polygon points="0,180 60,120 120,160 180,100 240,150 300,90 320,130 320,280 0,280" fill="#120b04" opacity="0.7"/>
+        <polygon points="0,200 80,140 160,170 240,130 320,160 320,280 0,280" fill="#0d0805" opacity="0.8"/>
+        <!-- Body - jungle worn armour -->
+        <rect x="90" y="162" width="140" height="88" rx="8" fill="#3a2508"/>
+        <path d="M90 175 Q160 158 230 175" fill="none" stroke="${c}" stroke-width="1.5" opacity="0.7"/>
+        <!-- Neck -->
+        <rect x="141" y="130" width="38" height="38" rx="4" fill="#c8855a"/>
+        <!-- Head - tall proud bearing -->
+        <ellipse cx="160" cy="105" rx="44" ry="52" fill="#c8855a"/>
+        <!-- Rajput turban - tall and stately -->
+        <path d="M116 88 Q128 45 160 42 Q192 45 204 88" fill="#1a6a2a" stroke="${c}" stroke-width="1.5"/>
+        <path d="M116 88 Q160 72 204 88 Q196 102 160 105 Q124 102 116 88Z" fill="#145220"/>
+        <!-- Feather in turban -->
+        <path d="M165 42 Q170 25 172 15 Q168 28 163 40" fill="#c8922a" stroke="${c}" stroke-width="0.5" opacity="0.8"/>
+        <!-- Turban jewel - sun symbol of Mewar -->
+        <circle cx="160" cy="58" r="8" fill="${c}" opacity="0.9"/>
+        <path d="M152 58 L168 58 M160 50 L160 66 M154 52 L166 64 M166 52 L154 64" stroke="#fff8d0" stroke-width="1" opacity="0.7"/>
+        <!-- Proud eyes -->
+        <ellipse cx="146" cy="106" rx="7.5" ry="5.5" fill="#1a0a02"/>
+        <ellipse cx="174" cy="106" rx="7.5" ry="5.5" fill="#1a0a02"/>
+        <circle cx="147" cy="105" r="2" fill="#fff" opacity="0.9"/>
+        <circle cx="175" cy="105" r="2" fill="#fff" opacity="0.9"/>
+        <!-- Rajput moustache - grand, curling upward -->
+        <path d="M145 123 Q152 118 160 120 Q168 118 175 123" fill="none" stroke="#1a0a02" stroke-width="2.5"/>
+        <path d="M144 123 Q140 128 137 130" fill="none" stroke="#1a0a02" stroke-width="2"/>
+        <path d="M176 123 Q180 128 183 130" fill="none" stroke="#1a0a02" stroke-width="2"/>
+        <!-- Large lance/spear -->
+        <rect x="215" y="20" width="5" height="200" rx="2" fill="#8a6a2a" transform="rotate(-10 217 130)"/>
+        <polygon points="217,20 224,20 220,0" fill="${c}" transform="rotate(-10 217 130)"/>
+        <!-- Shield in left arm -->
+        <ellipse cx="95" cy="190" rx="28" ry="32" fill="#5a3010" stroke="${c}" stroke-width="1.5"/>
+        <path d="M75 190 Q95 175 115 190 Q95 205 75 190Z" fill="none" stroke="${c}" stroke-width="1" opacity="0.5"/>
+        <circle cx="95" cy="190" r="8" fill="${c}" opacity="0.5"/>
+        <path d="M0 265 Q160 238 320 265 L320 280 L0 280Z" fill="#0d0705"/>
+      </svg>`,
+
+    prithviraj: `
+      <svg class="portrait-svg" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg_prithvi" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="${c}" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#060508" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="280" fill="#060508"/>
+        <ellipse cx="160" cy="130" rx="130" ry="120" fill="url(#bg_prithvi)"/>
+        <!-- Celestial/mystical rays behind head -->
+        <line x1="160" y1="100" x2="100" y2="30" stroke="${c}" stroke-width="1" opacity="0.12"/>
+        <line x1="160" y1="100" x2="220" y2="30" stroke="${c}" stroke-width="1" opacity="0.12"/>
+        <line x1="160" y1="100" x2="60" y2="60" stroke="${c}" stroke-width="1" opacity="0.1"/>
+        <line x1="160" y1="100" x2="260" y2="60" stroke="${c}" stroke-width="1" opacity="0.1"/>
+        <line x1="160" y1="100" x2="30" y2="100" stroke="${c}" stroke-width="1" opacity="0.08"/>
+        <line x1="160" y1="100" x2="290" y2="100" stroke="${c}" stroke-width="1" opacity="0.08"/>
+        <!-- Body/Kingly armour -->
+        <rect x="90" y="165" width="140" height="85" rx="8" fill="#1a1030"/>
+        <path d="M90 178 Q160 160 230 178" fill="none" stroke="${c}" stroke-width="1.5" opacity="0.7"/>
+        <!-- Rajput chain mail texture -->
+        <path d="M105 190 Q115 186 125 190 Q135 186 145 190 Q155 186 165 190 Q175 186 185 190 Q195 186 205 190 Q215 186 225 190" fill="none" stroke="${c}" stroke-width="0.5" opacity="0.25"/>
+        <!-- Neck -->
+        <rect x="142" y="130" width="36" height="40" rx="4" fill="#c8855a"/>
+        <!-- Head - noble bearing -->
+        <ellipse cx="160" cy="106" rx="43" ry="49" fill="#c8855a"/>
+        <!-- Crown - Chahamana style -->
+        <path d="M117 95 Q118 70 120 58 Q130 72 135 62 Q145 75 150 62 Q158 75 160 58 Q162 75 170 62 Q175 75 185 62 Q190 72 200 58 Q202 70 203 95" fill="#2a1560" stroke="${c}" stroke-width="1.5"/>
+        <path d="M117 95 Q160 80 203 95 Q195 104 160 108 Q125 104 117 95Z" fill="#1e0e48"/>
+        <!-- Crown gems -->
+        <circle cx="160" cy="65" r="6" fill="${c}" opacity="0.95"/>
+        <circle cx="145" cy="70" r="4" fill="${c}" opacity="0.7"/>
+        <circle cx="175" cy="70" r="4" fill="${c}" opacity="0.7"/>
+        <circle cx="130" cy="78" r="3" fill="${c}" opacity="0.5"/>
+        <circle cx="190" cy="78" r="3" fill="${c}" opacity="0.5"/>
+        <!-- Noble eyes -->
+        <ellipse cx="146" cy="108" rx="7.5" ry="5" fill="#0a0508"/>
+        <ellipse cx="174" cy="108" rx="7.5" ry="5" fill="#0a0508"/>
+        <circle cx="147" cy="107" r="2.2" fill="#fff" opacity="0.9"/>
+        <circle cx="175" cy="107" r="2.2" fill="#fff" opacity="0.9"/>
+        <!-- Thin beard -->
+        <path d="M148 130 Q160 145 172 130 Q166 148 160 150 Q154 148 148 130Z" fill="#2a1505" opacity="0.7"/>
+        <!-- Bow drawn -->
+        <path d="M220 50 Q240 100 220 160" fill="none" stroke="#8a6a20" stroke-width="3.5"/>
+        <path d="M220 50 L220 160" stroke="${c}" stroke-width="0.7" opacity="0.6" stroke-dasharray="3,3"/>
+        <!-- Arrow nocked -->
+        <line x1="170" y1="100" x2="240" y2="100" stroke="#8a6a20" stroke-width="1.5"/>
+        <polygon points="240,100 232,96 232,104" fill="${c}"/>
+        <!-- Left arm holding bow -->
+        <ellipse cx="98" cy="185" rx="14" ry="10" fill="#c8855a" transform="rotate(-20 98 185)"/>
+        <path d="M0 268 Q160 242 320 268 L320 280 L0 280Z" fill="#0d0705"/>
+      </svg>`,
+
+    ranjit: `
+      <svg class="portrait-svg" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg_ranjit" cx="50%" cy="55%" r="65%">
+            <stop offset="0%" stop-color="${c}" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#05080d" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="280" fill="#05080d"/>
+        <ellipse cx="160" cy="140" rx="130" ry="120" fill="url(#bg_ranjit)"/>
+        <!-- Ornate lattice background -->
+        <path d="M80 60 Q160 50 240 60 Q160 70 80 60Z" fill="${c}" opacity="0.08"/>
+        <path d="M60 80 Q160 65 260 80 Q160 95 60 80Z" fill="${c}" opacity="0.06"/>
+        <!-- Royal body/garments -->
+        <rect x="88" y="163" width="144" height="88" rx="8" fill="#0a1530"/>
+        <!-- Kesar/gold trim on kurta -->
+        <path d="M88 175 Q160 157 232 175" fill="none" stroke="${c}" stroke-width="2" opacity="0.8"/>
+        <path d="M88 185 Q160 168 232 185" fill="none" stroke="${c}" stroke-width="0.7" opacity="0.35"/>
+        <!-- Ceremonial decorations -->
+        <path d="M148 178 L148 240" stroke="${c}" stroke-width="0.5" opacity="0.3"/>
+        <path d="M160 178 L160 240" stroke="${c}" stroke-width="0.5" opacity="0.3"/>
+        <path d="M172 178 L172 240" stroke="${c}" stroke-width="0.5" opacity="0.3"/>
+        <!-- Neck -->
+        <rect x="142" y="128" width="36" height="40" rx="4" fill="#c8805a"/>
+        <!-- Head -->
+        <ellipse cx="160" cy="104" rx="44" ry="50" fill="#c8805a"/>
+        <!-- Long white beard - Ranjit Singh's feature -->
+        <path d="M132 140 Q140 165 145 185 Q152 195 160 196 Q168 195 175 185 Q180 165 188 140" fill="#d8c8a8" opacity="0.85"/>
+        <path d="M138 145 Q142 165 147 180 Q153 190 160 192 Q167 190 173 180 Q178 165 182 145" fill="#ece4d0" opacity="0.5"/>
+        <!-- Moustache - white -->
+        <path d="M143 128 Q152 122 160 124 Q168 122 177 128" fill="none" stroke="#d8c8a8" stroke-width="2.5"/>
+        <path d="M142 128 Q138 134 135 136" fill="none" stroke="#d8c8a8" stroke-width="2"/>
+        <path d="M178 128 Q182 134 185 136" fill="none" stroke="#d8c8a8" stroke-width="2"/>
+        <!-- Sikh turban - Dumalla style, tall and proud -->
+        <path d="M115 90 Q118 52 130 40 Q145 55 155 40 Q160 55 165 40 Q175 55 190 40 Q202 52 205 90" fill="#0050a0" stroke="${c}" stroke-width="1.5"/>
+        <path d="M115 90 Q160 73 205 90 Q196 103 160 107 Q124 103 115 90Z" fill="#003d80"/>
+        <!-- Turban wrapped folds -->
+        <path d="M115 90 Q137 82 160 80 Q183 82 205 90" fill="none" stroke="#1870c0" stroke-width="1" opacity="0.5"/>
+        <!-- Kalgi (turban ornament) -->
+        <path d="M160 52 Q168 38 172 22 Q168 32 164 44" fill="${c}" opacity="0.85"/>
+        <circle cx="162" cy="52" r="5" fill="${c}"/>
+        <!-- Koh-i-noor/diamond brooch on turban -->
+        <polygon points="160,50 166,58 160,66 154,58" fill="${c}" opacity="0.9"/>
+        <polygon points="160,53 164,58 160,63 156,58" fill="#fff0c0"/>
+        <!-- One eye visible (Ranjit Singh lost his left eye) -->
+        <ellipse cx="174" cy="108" rx="7.5" ry="5" fill="#0a0508"/>
+        <circle cx="175" cy="107" r="2.2" fill="#fff" opacity="0.9"/>
+        <!-- Left side: covered/shadowed eye -->
+        <ellipse cx="146" cy="108" rx="7.5" ry="5" fill="#2a1508"/>
+        <!-- Large ceremonial talwar -->
+        <rect x="208" y="55" width="6" height="120" rx="3" fill="#c0a030" transform="rotate(-20 211 115)"/>
+        <polygon points="211,55 218,55 214,32" fill="${c}" transform="rotate(-20 211 115)"/>
+        <rect x="202" y="150" width="22" height="9" rx="3" fill="${c}" transform="rotate(-20 211 115)"/>
+        <!-- Gold necklace -->
+        <path d="M133 158 Q160 162 187 158" fill="none" stroke="${c}" stroke-width="2" opacity="0.6"/>
+        <path d="M0 268 Q160 242 320 268 L320 280 L0 280Z" fill="#0d0705"/>
+      </svg>`
+  };
+  return portraits[w.id] || portraits.shivaji;
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER WARRIORS
+═══════════════════════════════════════════════ */
+const grid = document.getElementById('warriorsGrid');
+warriors.forEach((w, i) => {
+  const card = document.createElement('div');
+  card.className = 'warrior-card';
+  card.style.animationDelay = `${i * 0.15}s`;
+  card.innerHTML = `
+    <div class="card-corner-tr"></div>
+    <div class="card-corner-bl"></div>
+    <div class="card-shimmer"></div>
+    <div class="card-portrait">
+      <div class="card-aura" style="background:radial-gradient(ellipse 80% 80% at 50% 40%, ${w.aura} 0%, transparent 70%)"></div>
+      ${getWarriorSVG(w)}
+      <div class="portrait-overlay"></div>
+    </div>
+    <div class="card-body">
+      <span class="card-era">${w.era}</span>
+      <div class="card-name">${w.shortName}</div>
+      <div class="card-title-role">${w.role}</div>
+      <div class="card-divider"></div>
+      <p class="card-desc">${w.desc}</p>
+      <div class="card-stats">${w.stats.map(s => `<span class="stat-chip">${s}</span>`).join('')}</div>
+      <div class="card-quote">${w.quote}</div>
+    </div>`;
+  card.addEventListener('click', () => openModal(w));
+  grid.appendChild(card);
+});
+
+/* ═══════════════════════════════════════════════
+   RENDER SAGA
+═══════════════════════════════════════════════ */
+const sagaContainer = document.getElementById('sagaEntries');
+sagaEvents.forEach((e, i) => {
+  const entry = document.createElement('div');
+  entry.className = `saga-entry ${e.align === 'right' ? 'right' : ''}`;
+  entry.innerHTML = `
+    <div class="saga-year">
+      <span class="year-num">${e.year}</span>
+      <span class="year-label">${e.era}</span>
+    </div>
+    <div class="saga-dot"></div>
+    <div class="saga-content">
+      <div class="saga-warrior-tag">${e.warrior}</div>
+      <div class="saga-event-title">${e.event}</div>
+      <p class="saga-event-desc">${e.desc}</p>
+    </div>`;
+  sagaContainer.appendChild(entry);
+});
+
+/* ═══════════════════════════════════════════════
+   RENDER LEGACY
+═══════════════════════════════════════════════ */
+const legacyContainer = document.getElementById('legacyGrid');
+legacyItems.forEach(l => {
+  const item = document.createElement('div');
+  item.className = 'legacy-item';
+  item.innerHTML = `<span class="legacy-icon">${l.icon}</span><div class="legacy-title">${l.title}</div><p class="legacy-desc">${l.desc}</p>`;
+  legacyContainer.appendChild(item);
+});
+
+/* ═══════════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════════ */
+const overlay = document.getElementById('modalOverlay');
+const modalBox = document.getElementById('modalBox');
+const modalContent = document.getElementById('modalContent');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(w) {
+  modalContent.innerHTML = `
+    <div class="modal-portrait-banner" style="background:linear-gradient(135deg,#130a06,#0d0705)">
+      ${getWarriorSVG(w)}
+    </div>
+    <div class="modal-warrior-name">${w.name}</div>
+    <div class="modal-era">${w.era} &nbsp;·&nbsp; ${w.role}</div>
+    <div class="ornament" style="text-align:left;font-size:1rem;margin:0 0 1rem">⸻ ✦ ⸻</div>
+    <div class="modal-section-title">The Story of a Legend</div>
+    <p class="modal-text">${w.fullStory.split('\n\n').join('<br><br>')}</p>
+    <div class="modal-section-title">Famous Battles & Events</div>
+    <div class="modal-battles">${w.battles.map(b => `<span class="modal-battle-tag">${b}</span>`).join('')}</div>
+    <div class="modal-quote-final">${w.quote}<br><span style="font-style:normal;font-size:0.75rem;color:var(--gold);letter-spacing:0.2rem;margin-top:0.5rem;display:block">— ${w.shortName}</span></div>`;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+modalClose.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+function closeModal() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ═══════════════════════════════════════════════
+   PARTICLES
+═══════════════════════════════════════════════ */
+const particleContainer = document.getElementById('particles');
+for (let i = 0; i < 45; i++) {
+  const spark = document.createElement('div');
+  spark.className = 'spark';
+  const x = Math.random() * 100;
+  const dur = 8 + Math.random() * 15;
+  const delay = Math.random() * 20;
+  const dx = (Math.random() - 0.5) * 200 + 'px';
+  spark.style.cssText = `left:${x}%;--dx:${dx};animation-duration:${dur}s;animation-delay:-${delay}s;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;opacity:${0.3+Math.random()*0.4}`;
+  particleContainer.appendChild(spark);
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL OBSERVER
+═══════════════════════════════════════════════ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.warrior-card, .saga-entry, .legacy-item').forEach(el => observer.observe(el));
+
+/* Stagger warrior card delays */
+document.querySelectorAll('.warrior-card').forEach((card, i) => {
+  card.style.setProperty('animation-delay', `${i * 0.12}s`);
+});
+</script>
+</body>
+</html>
